@@ -74,4 +74,15 @@ for (const f of ['js/data.js', 'js/home.js', 'js/project.js', 'js/core.js', 'ind
   const s = read(f);
   for (const slug of hide) if (s.includes(`'${slug}-`) || s.includes(`slug: '${slug}'`)) fail(`${f} still mentions "${slug}"`);
 }
+// 5. the resume PDF names Span, so a site without Span keeps the older resume on Google Drive
+if (hide.includes('span')) {
+  const PDF = 'assets/Bhoomi_Mahajan_Resume.pdf';
+  const DRIVE = 'https://drive.google.com/file/d/1g5Skpg5TXKtKcjUq0BcnrFDlEavzC_07/view?usp=sharing';
+  for (const f of ['index.html', 'project.html', '404.html', 'playground.html', 'js/data.js']) {
+    const s = read(f);
+    if (!s.includes(PDF)) fail(`${f} doesn't link to ${PDF} any more; update step 5 in tools/variant.mjs`);
+    write(f, s.replaceAll(PDF, DRIVE).replace('grab my resume (PDF)', 'grab my resume (Google Drive)'));
+  }
+  fs.unlinkSync(path.join(site, PDF));
+}
 console.log(`variant: hid ${hide.join(', ')} (${titles.join(', ')}): ${left} projects left, ${removed} media files removed`);

@@ -23,7 +23,7 @@ const SITE = {
   pillars: ['Research', 'Systems', 'Visual Craft'],
   email: 'bhoomimahajan659@gmail.com',
   linkedin: 'https://www.linkedin.com/in/bhoomimahajan/',
-  resume: 'https://drive.google.com/file/d/1g5Skpg5TXKtKcjUq0BcnrFDlEavzC_07/view?usp=sharing',
+  resume: 'assets/Bhoomi_Mahajan_Resume.pdf',
   tagline: ['Before I knew what design was,', 'I was already doing it :)'],
 };
 
